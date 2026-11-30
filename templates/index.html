@@ -1,48 +1,149 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My AI Assistant</title>
+    <title>AI Assistant</title>
 
     <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
 
-    <div class="chat-container">
+    <div class="app-container">
 
-        <header>
-            <h1>AI Assistant</h1>
-            <p>Powered by Groq + LangChain</p>
-        </header>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
 
-        <div id="chat-box" class="chat-box">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">AI</div>
+                    <span>AI Assistant</span>
+                </div>
 
-            <div class="message assistant">
-                Hello! How can I help you today?
+                <button id="close-sidebar" class="icon-btn mobile-only">
+                    ×
+                </button>
             </div>
 
-        </div>
-
-        <form id="chat-form">
-
-            <input
-                type="text"
-                id="user-input"
-                placeholder="Ask your question..."
-                autocomplete="off"
-                required
-            >
-
-            <button type="submit" id="send-btn">
-                Send
+            <button id="new-chat-btn" class="new-chat-btn">
+                <span>＋</span>
+                New Chat
             </button>
 
-        </form>
+            <div class="history-section">
+                <p class="section-label">RECENT CHATS</p>
+                <div id="chat-history" class="chat-history">
+                    <p class="empty-history">Your conversations will appear here.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                <span>Powered by Groq AI</span>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <button id="menu-btn" class="icon-btn mobile-only">
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+                    <span class="online-dot"></span>
+                    <span>AI Assistant</span>
+                </div>
+
+                <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+                    ☀
+                </button>
+
+            </header>
+
+            <!-- Chat Area -->
+            <section class="chat-area" id="chat-area">
+
+                <div class="welcome-screen" id="welcome-screen">
+
+                    <div class="welcome-icon">✦</div>
+
+                    <h1>What can I help you with?</h1>
+
+                    <p>
+                        Ask anything. Explore ideas, solve problems
+                        and get things done.
+                    </p>
+
+                    <div class="prompt-grid">
+
+                        <button class="prompt-card"
+                            data-prompt="Explain artificial intelligence in simple words.">
+                            <span class="prompt-icon">✧</span>
+                            <strong>Learn something</strong>
+                            <small>Understand complex topics simply</small>
+                        </button>
+
+                        <button class="prompt-card"
+                            data-prompt="Give me five creative business ideas with a low budget.">
+                            <span class="prompt-icon">◇</span>
+                            <strong>Generate ideas</strong>
+                            <small>Explore creative possibilities</small>
+                        </button>
+
+                        <button class="prompt-card"
+                            data-prompt="Help me write a professional project README.">
+                            <span class="prompt-icon">⌘</span>
+                            <strong>Write something</strong>
+                            <small>Create clear professional content</small>
+                        </button>
+
+                        <button class="prompt-card"
+                            data-prompt="Teach me Python programming step by step with examples.">
+                            <span class="prompt-icon">⌁</span>
+                            <strong>Learn coding</strong>
+                            <small>Build your technical skills</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="chat-box" class="chat-box"></div>
+
+            </section>
+
+            <!-- Input Area -->
+            <footer class="input-section">
+
+                <form id="chat-form" class="chat-form">
+
+                    <textarea
+                        id="user-input"
+                        placeholder="Message AI Assistant..."
+                        rows="1"
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="send-btn" title="Send message">
+                        ↑
+                    </button>
+
+                </form>
+
+                <p class="input-disclaimer">
+                    AI can make mistakes. Verify important information.
+                </p>
+
+            </footer>
+
+        </main>
 
     </div>
 
@@ -50,3 +151,4 @@
 
 </body>
 </html>
+
