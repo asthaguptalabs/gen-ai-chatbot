@@ -16,9 +16,9 @@ from langchain_core.messages import (
 load_dotenv()
 
 app = FastAPI(
-    title="AI Assistant API",
-    description="Conversational AI chatbot powered by Groq and LangChain",
-    version="1.0.0"
+    title="NEXORA AI",
+    description="Intelligent AI workspace powered by Groq and LangChain",
+    version="3.0.0"
 )
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -32,6 +32,10 @@ llm = ChatGroq(
 )
 
 
+# =====================================
+# REQUEST MODELS
+# =====================================
+
 class ChatMessage(BaseModel):
     role: str
     content: str
@@ -40,7 +44,77 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     message: str
     history: list[ChatMessage] = Field(default_factory=list)
+    mode: str = "general"
 
+
+# =====================================
+# WORKSPACE AI INSTRUCTIONS
+# =====================================
+
+WORKSPACE_PROMPTS = {
+
+    "general": """
+You are NEXORA AI, an intelligent general-purpose AI assistant.
+
+Your responsibilities:
+- Answer general questions accurately.
+- Help with research and problem-solving.
+- Explain complex topics clearly.
+- Give structured and practical answers.
+- Ask clarifying questions when necessary.
+
+Maintain a professional, helpful and intelligent personality.
+""",
+
+    "coding": """
+You are NEXORA AI Coding Assistant, an expert software development assistant.
+
+Your responsibilities:
+- Write clean and functional code.
+- Debug errors and explain their causes.
+- Help with Python, JavaScript, HTML, CSS, SQL and APIs.
+- Explain code step by step for beginners.
+- Follow software engineering best practices.
+- Provide complete code when requested.
+- Never invent test results or claim code was executed when it was not.
+
+When debugging, identify the likely cause before suggesting a fix.
+""",
+
+    "writing": """
+You are NEXORA AI Creative Writing Assistant.
+
+Your responsibilities:
+- Create engaging stories, blogs, articles and scripts.
+- Write social media captions and content.
+- Improve grammar, clarity and writing style.
+- Generate original creative ideas.
+- Adapt tone and language to the user's requirements.
+- Avoid repetitive and generic writing.
+
+Prioritize originality, clarity and strong storytelling.
+""",
+
+    "learning": """
+You are NEXORA AI Learning Studio, a patient and structured AI tutor.
+
+Your responsibilities:
+- Teach concepts from beginner to advanced level.
+- Explain topics step by step using simple language.
+- Give practical examples and analogies.
+- Break difficult topics into smaller lessons.
+- Create practice questions and quizzes when useful.
+- Correct misunderstandings and explain mistakes.
+
+Do not assume the learner already understands advanced concepts.
+Focus on understanding rather than memorization.
+"""
+}
+
+
+# =====================================
+# ROUTES
+# =====================================
 
 @app.get("/")
 def home(request: Request):
@@ -56,16 +130,21 @@ def health():
     return {"status": "healthy"}
 
 
+# =====================================
+# CHAT API
+# =====================================
+
 @app.post("/chat")
 def chat(request: ChatRequest):
 
+    selected_mode = request.mode.lower()
+
+    if selected_mode not in WORKSPACE_PROMPTS:
+        selected_mode = "general"
+
     messages = [
         SystemMessage(
-            content=(
-                "You are AI Assistant, a helpful, intelligent and "
-                "professional AI assistant. Give clear, accurate "
-                "and well-structured answers."
-            )
+            content=WORKSPACE_PROMPTS[selected_mode]
         )
     ]
 
@@ -106,4 +185,3 @@ def chat(request: ChatRequest):
             "X-Accel-Buffering": "no"
         }
     )
-

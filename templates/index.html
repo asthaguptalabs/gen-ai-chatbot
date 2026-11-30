@@ -5,150 +5,295 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AI Assistant</title>
+    <meta name="theme-color" content="#090812">
+    <meta name="description" content="NEXORA AI — Curiosity Has No Limits.">
+
+    <title>NEXORA AI | Cosmic Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
 
-    <div class="app-container">
+<div class="app-container">
 
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-            <div class="sidebar-header">
-                <div class="brand">
-                    <div class="brand-icon">AI</div>
-                    <span>AI Assistant</span>
-                </div>
+        <div class="sidebar-header">
 
-                <button id="close-sidebar" class="icon-btn mobile-only">
-                    ×
-                </button>
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <span>NEXORA <small>AI</small></span>
             </div>
 
-            <button id="new-chat-btn" class="new-chat-btn">
-                <span>＋</span>
-                New Chat
+            <button id="close-sidebar"
+                    class="icon-btn mobile-only"
+                    aria-label="Close sidebar">
+                ×
             </button>
 
-            <div class="history-section">
-                <p class="section-label">RECENT CHATS</p>
-                <div id="chat-history" class="chat-history">
-                    <p class="empty-history">Your conversations will appear here.</p>
-                </div>
+        </div>
+
+        <button id="new-chat-btn" class="new-chat-btn">
+            <span>＋</span>
+            New Conversation
+        </button>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <div class="workspace-menu">
+
+            <button class="workspace-item active" data-mode="general">
+                <span>✦</span>
+                General AI
+            </button>
+
+            <button class="workspace-item" data-mode="coding">
+                <span>⌘</span>
+                Coding Assistant
+            </button>
+
+            <button class="workspace-item" data-mode="writing">
+                <span>✎</span>
+                Creative Writing
+            </button>
+
+            <button class="workspace-item" data-mode="learning">
+                <span>◈</span>
+                Learning Studio
+            </button>
+
+        </div>
+
+        <div class="history-section">
+
+            <p class="section-label">RECENT CONVERSATIONS</p>
+
+            <div id="chat-history" class="chat-history">
+                <p class="empty-history">
+                    Your conversations will appear here.
+                </p>
             </div>
 
-            <div class="sidebar-footer">
-                <span class="status-dot"></span>
-                <span>Powered by Groq AI</span>
+        </div>
+
+        <div class="sidebar-footer">
+
+            <div class="status-dot"></div>
+
+            <div>
+                <strong>NEXORA Engine</strong>
+                <small>Powered by Groq AI</small>
             </div>
 
-        </aside>
+        </div>
 
-        <!-- Main Content -->
-        <main class="main-content">
+    </aside>
 
-            <header class="topbar">
 
-                <button id="menu-btn" class="icon-btn mobile-only">
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menu-btn"
+                        class="icon-btn mobile-only"
+                        aria-label="Open sidebar">
                     ☰
                 </button>
 
                 <div class="topbar-title">
                     <span class="online-dot"></span>
-                    <span>AI Assistant</span>
+                    <span>Cosmic Workspace</span>
                 </div>
 
-                <button id="theme-toggle" class="icon-btn" title="Toggle theme">
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="model-indicator">
+                    <span class="status-dot"></span>
+                    AI ONLINE
+                </span>
+
+                <button id="theme-toggle"
+                        class="icon-btn"
+                        title="Toggle theme"
+                        aria-label="Toggle theme">
                     ☀
                 </button>
 
-            </header>
+            </div>
 
-            <!-- Chat Area -->
-            <section class="chat-area" id="chat-area">
+        </header>
 
-                <div class="welcome-screen" id="welcome-screen">
 
-                    <div class="welcome-icon">✦</div>
+        <!-- CHAT AREA -->
+        <section class="chat-area" id="chat-area">
 
-                    <h1>What can I help you with?</h1>
+            <!-- WELCOME SCREEN -->
+            <div class="welcome-screen" id="welcome-screen">
 
-                    <p>
-                        Ask anything. Explore ideas, solve problems
-                        and get things done.
-                    </p>
+                <div class="cosmic-visual">
+
+                    <div class="orb-ring ring-one"></div>
+                    <div class="orb-ring ring-two"></div>
+                    <div class="orb-ring ring-three"></div>
+
+                    <div class="welcome-icon">
+                        <span>✦</span>
+                    </div>
+
+                    <div class="orb-particle particle-one"></div>
+                    <div class="orb-particle particle-two"></div>
+                    <div class="orb-particle particle-three"></div>
+
+                </div>
+
+                <span class="welcome-label">
+                    YOUR INTELLIGENCE SPACE
+                </span>
+
+                <h1>
+                    Think beyond <span>limits.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    An intelligent space for ideas, discoveries
+                    and possibilities. What shall we explore today?
+                </p>
+
+
+                <!-- AI STATUS -->
+                <div class="welcome-status">
+                    <span class="status-dot"></span>
+                    NEXORA is ready to assist
+                </div>
+
+
+                <!-- PROMPT SECTION -->
+                <div class="prompt-section">
+
+                    <div class="prompt-section-heading">
+                        <span>EXPLORE YOUR POSSIBILITIES</span>
+                        <span class="prompt-count">04 PROMPTS</span>
+                    </div>
 
                     <div class="prompt-grid">
 
                         <button class="prompt-card"
-                            data-prompt="Explain artificial intelligence in simple words.">
+                                data-prompt="Explain artificial intelligence in simple words with real-life examples.">
+
                             <span class="prompt-icon">✧</span>
-                            <strong>Learn something</strong>
-                            <small>Understand complex topics simply</small>
+                            <strong>Explore Knowledge</strong>
+                            <small>Understand complex ideas</small>
+
+                            <span class="prompt-arrow">↗</span>
+
                         </button>
 
+
                         <button class="prompt-card"
-                            data-prompt="Give me five creative business ideas with a low budget.">
+                                data-prompt="Give me five innovative business ideas with a low starting budget.">
+
                             <span class="prompt-icon">◇</span>
-                            <strong>Generate ideas</strong>
-                            <small>Explore creative possibilities</small>
+                            <strong>Think Creatively</strong>
+                            <small>Discover new possibilities</small>
+
+                            <span class="prompt-arrow">↗</span>
+
                         </button>
 
+
                         <button class="prompt-card"
-                            data-prompt="Help me write a professional project README.">
+                                data-prompt="Help me build a professional Python project step by step.">
+
                             <span class="prompt-icon">⌘</span>
-                            <strong>Write something</strong>
-                            <small>Create clear professional content</small>
+                            <strong>Build Something</strong>
+                            <small>Turn ideas into reality</small>
+
+                            <span class="prompt-arrow">↗</span>
+
                         </button>
 
+
                         <button class="prompt-card"
-                            data-prompt="Teach me Python programming step by step with examples.">
+                                data-prompt="Teach me a useful new skill with a practical beginner-friendly lesson.">
+
                             <span class="prompt-icon">⌁</span>
-                            <strong>Learn coding</strong>
-                            <small>Build your technical skills</small>
+                            <strong>Learn Something</strong>
+                            <small>Grow your knowledge</small>
+
+                            <span class="prompt-arrow">↗</span>
+
                         </button>
 
                     </div>
 
                 </div>
 
-                <div id="chat-box" class="chat-box"></div>
+            </div>
 
-            </section>
 
-            <!-- Input Area -->
-            <footer class="input-section">
+            <!-- CHAT MESSAGES -->
+            <div id="chat-box" class="chat-box"></div>
 
-                <form id="chat-form" class="chat-form">
+        </section>
 
-                    <textarea
-                        id="user-input"
-                        placeholder="Message AI Assistant..."
-                        rows="1"
-                        required
-                    ></textarea>
 
-                    <button type="submit" id="send-btn" title="Send message">
-                        ↑
-                    </button>
+        <!-- INPUT AREA -->
+        <footer class="input-section">
 
-                </form>
+            <div class="input-top-label">
+                <span class="input-sparkle">✦</span>
+                YOUR NEXT IDEA STARTS HERE
+            </div>
 
-                <p class="input-disclaimer">
-                    AI can make mistakes. Verify important information.
-                </p>
+            <form id="chat-form" class="chat-form">
 
-            </footer>
+                <textarea
+                    id="user-input"
+                    placeholder="Ask NEXORA anything..."
+                    rows="1"
+                    required
+                ></textarea>
 
-        </main>
+                <button type="submit"
+                        id="send-btn"
+                        title="Send message"
+                        aria-label="Send message">
+                    ↑
+                </button>
 
-    </div>
+            </form>
 
-    <script src="/static/script.js"></script>
+            <div class="input-bottom">
+
+                <span>✦ AI-powered conversations</span>
+
+                <span class="input-disclaimer">
+                    NEXORA AI can make mistakes. Verify important information.
+                </span>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="/static/script.js"></script>
 
 </body>
 </html>
-

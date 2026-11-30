@@ -1,6 +1,6 @@
 
 /* =====================================
-   AI ASSISTANT - CHAT APPLICATION
+   NEXORA AI - CHAT APPLICATION
 ===================================== */
 
 const form = document.getElementById("chat-form");
@@ -17,12 +17,15 @@ const sidebar = document.getElementById("sidebar");
 const menuBtn = document.getElementById("menu-btn");
 const closeSidebarBtn = document.getElementById("close-sidebar");
 
+const workspaceItems = document.querySelectorAll(".workspace-item");
+
 const STORAGE_KEY = "ai_assistant_conversations";
 const THEME_KEY = "ai_assistant_theme";
 
 let conversations = loadConversations();
 let currentChatId = null;
 let isGenerating = false;
+let currentMode = "general";
 
 
 /* =====================================
@@ -68,38 +71,18 @@ function renderMarkdown(text) {
         /```([\w-]*)\n?([\s\S]*?)```/g,
         (match, language, code) => {
             const placeholder = `CODEBLOCK${codeBlocks.length}END`;
-
-            codeBlocks.push(
-                `<pre><code>${code}</code></pre>`
-            );
-
+            codeBlocks.push(`<pre><code>${code}</code></pre>`);
             return placeholder;
         }
     );
 
-    safeText = safeText.replace(
-        /^### (.*)$/gm, "<h3>$1</h3>"
-    );
+    safeText = safeText.replace(/^### (.*)$/gm, "<h3>$1</h3>");
+    safeText = safeText.replace(/^## (.*)$/gm, "<h2>$1</h2>");
+    safeText = safeText.replace(/^# (.*)$/gm, "<h1>$1</h1>");
 
-    safeText = safeText.replace(
-        /^## (.*)$/gm, "<h2>$1</h2>"
-    );
-
-    safeText = safeText.replace(
-        /^# (.*)$/gm, "<h1>$1</h1>"
-    );
-
-    safeText = safeText.replace(
-        /\*\*(.*?)\*\*/g, "<strong>$1</strong>"
-    );
-
-    safeText = safeText.replace(
-        /\*(.*?)\*/g, "<em>$1</em>"
-    );
-
-    safeText = safeText.replace(
-        /`([^`]+)`/g, "<code>$1</code>"
-    );
+    safeText = safeText.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+    safeText = safeText.replace(/\*(.*?)\*/g, "<em>$1</em>");
+    safeText = safeText.replace(/`([^`]+)`/g, "<code>$1</code>");
 
     const lines = safeText.split("\n");
     const output = [];
@@ -122,9 +105,7 @@ function renderMarkdown(text) {
         if (unordered || ordered) {
             const type = unordered ? "ul" : "ol";
 
-            if (inList && listType !== type) {
-                closeList();
-            }
+            if (inList && listType !== type) closeList();
 
             if (!inList) {
                 output.push(`<${type}>`);
@@ -132,9 +113,7 @@ function renderMarkdown(text) {
                 listType = type;
             }
 
-            output.push(
-                `<li>${(unordered || ordered)[1]}</li>`
-            );
+            output.push(`<li>${(unordered || ordered)[1]}</li>`);
 
         } else {
             closeList();
@@ -183,9 +162,11 @@ function addMessage(content, role) {
             try {
                 await navigator.clipboard.writeText(content);
                 copyBtn.textContent = "Copied!";
+
                 setTimeout(() => {
                     copyBtn.textContent = "Copy response";
                 }, 1500);
+
             } catch {
                 copyBtn.textContent = "Copy unavailable";
             }
@@ -254,6 +235,7 @@ function renderHistory() {
             if (isGenerating) return;
 
             currentChatId = chat.id;
+
             refreshChat();
             renderHistory();
 
@@ -269,11 +251,56 @@ function createNewChat() {
     if (isGenerating) return;
 
     currentChatId = null;
+
     chatBox.innerHTML = "";
     welcomeScreen.style.display = "block";
 
     renderHistory();
 }
+
+
+/* =====================================
+   WORKSPACE MODE SWITCHING
+===================================== */
+
+workspaceItems.forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        if (isGenerating) return;
+
+        const selectedMode = item.dataset.mode;
+
+        if (!selectedMode) return;
+
+        currentMode = selectedMode;
+
+        workspaceItems.forEach(button => {
+            button.classList.remove("active");
+        });
+
+        item.classList.add("active");
+
+        // Start a fresh chat when switching workspace
+        createNewChat();
+
+        // Close sidebar on mobile
+        sidebar.classList.remove("open");
+
+        // Update input placeholder
+        const placeholders = {
+            general: "Ask anything...",
+            coding: "Ask a coding question...",
+            writing: "What would you like to create?",
+            learning: "What would you like to learn?"
+        };
+
+        input.placeholder =
+            placeholders[currentMode] || "Ask anything...";
+
+    });
+
+});
 
 
 /* =====================================
@@ -287,6 +314,7 @@ async function sendMessage(message) {
         const newChat = {
             id: Date.now().toString(),
             title: message.slice(0, 35),
+            mode: currentMode,
             messages: []
         };
 
@@ -311,12 +339,14 @@ async function sendMessage(message) {
     saveConversations();
 
     welcomeScreen.style.display = "none";
+
     addMessage(message, "user");
 
     input.value = "";
     input.style.height = "auto";
 
     isGenerating = true;
+
     sendBtn.disabled = true;
     sendBtn.textContent = "…";
 
@@ -327,12 +357,15 @@ async function sendMessage(message) {
     try {
         const response = await fetch("/chat", {
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
                 message: message,
-                history: previousHistory
+                history: previousHistory,
+                mode: conversation.mode || currentMode
             })
         });
 
@@ -388,13 +421,16 @@ async function sendMessage(message) {
 
     } finally {
         isGenerating = false;
+
         sendBtn.disabled = false;
         sendBtn.textContent = "↑";
 
-        // Add copy button to the completed response
         const assistantMessage = assistantContent.parentElement;
 
-        if (assistantMessage && !assistantMessage.querySelector(".copy-btn")) {
+        if (
+            assistantMessage &&
+            !assistantMessage.querySelector(".copy-btn")
+        ) {
             const copyBtn = document.createElement("button");
             copyBtn.className = "copy-btn";
             copyBtn.textContent = "Copy response";
@@ -403,9 +439,11 @@ async function sendMessage(message) {
                 try {
                     await navigator.clipboard.writeText(fullResponse);
                     copyBtn.textContent = "Copied!";
+
                     setTimeout(() => {
                         copyBtn.textContent = "Copy response";
                     }, 1500);
+
                 } catch {
                     copyBtn.textContent = "Copy unavailable";
                 }
@@ -415,6 +453,7 @@ async function sendMessage(message) {
         }
 
         renderHistory();
+
         input.focus();
         chatBox.scrollTop = chatBox.scrollHeight;
     }
@@ -477,25 +516,30 @@ document.querySelectorAll(".prompt-card").forEach(card => {
 
 function applyTheme(theme) {
     document.body.classList.toggle(
-        "light",
+        "light-theme",
         theme === "light"
     );
 
     themeToggle.textContent =
         theme === "light" ? "☾" : "☀";
 
+    themeToggle.title =
+        theme === "light"
+            ? "Switch to dark mode"
+            : "Switch to light mode";
+
     localStorage.setItem(THEME_KEY, theme);
 }
 
 const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+
 applyTheme(savedTheme);
 
 themeToggle.addEventListener("click", () => {
-    const newTheme = document.body.classList.contains("light")
-        ? "dark"
-        : "light";
+    const isLightMode =
+        document.body.classList.contains("light-theme");
 
-    applyTheme(newTheme);
+    applyTheme(isLightMode ? "dark" : "light");
 });
 
 
@@ -517,4 +561,3 @@ closeSidebarBtn.addEventListener("click", () => {
 ===================================== */
 
 renderHistory();
-
