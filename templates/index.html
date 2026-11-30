@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My AI Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <header>
+            <h1>AI Assistant</h1>
+            <p>Powered by Groq + LangChain</p>
+        </header>
+
+        <div id="chat-box" class="chat-box">
+
+            <div class="message assistant">
+                Hello! How can I help you today?
+            </div>
+
+        </div>
+
+        <form id="chat-form">
+
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Ask your question..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="send-btn">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
